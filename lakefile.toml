@@ -1,0 +1,11 @@
+name = "champernowne"
+version = "0.1.0"
+defaultTargets = ["Champernowne"]
+
+[[require]]
+name = "orbitproof"
+git = "https://github.com/ixixi/relative-subspace-approximation.git"
+rev = "a3d8ac123c83fcae49d7524f7ec7c246ab777c5d"
+
+[[lean_lib]]
+name = "Champernowne"
