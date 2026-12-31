@@ -51,12 +51,15 @@ Are the numbers obtained by concatenating the positive integers in different
 bases algebraically independent, even when the bases are powers of one another?
 We prove joint independence in all integer bases over the compositum of two
 fields, generated respectively by digit series of linear factor complexity at
-algebraic arguments and by finite one-variable Mahler values. We include all
-polynomial moments and a continuum of normal numbers in each base. For
-arbitrary reversals of the blocks of equal length, a rank test on finite
-binary matrices characterizes a lower bound for polynomial evaluations with
-moving coefficients. The proof combines an estimate independent of the
-number of unit shifts with a second variable that separates poles at equal
+algebraic arguments and by finite one-variable Mahler values. We include
+all moments indexed by nonnegative integer powers and a continuum of
+normal numbers in each base. Suppose we list the integers of each
+digit length in either increasing or decreasing order, keeping the
+digits of each integer intact. In the presence of all the moments,
+a rank test on finite binary matrices characterizes a lower bound
+for polynomial evaluations with moving coefficients. The proof combines an
+estimate independent of the number of unit shifts with a second
+variable that separates poles at equal
 exponential rates. We also prove descent for Mahler's \(U\)-numbers and two
 bounds for finite digit prefixes. A projective Subspace Theorem for curve
 periods allows us to adjoin that field of coefficients.
@@ -72,8 +75,9 @@ base \(b\). Put
  C_{b,r}=\sum_{m\ge1}m^r b^{-D_b(m)}\quad(r=0,1,\ldots),\qquad C_b=C_{b,1}.
 \]
 The series converge absolutely. The base-\(b\) expansion of \(C_b\) after
-the radix point lists \(1,2,3,\ldots\) without leading zeros. We call
-\(C_{b,r}\) the moments. The question of joint independence arises already
+the radix point lists \(1,2,3,\ldots\) without leading zeros. In the
+moment \(C_{b,r}\), the position \(D_b(m)\) depends on \(m\) alone,
+even when the weight is \(m^r\). The question of joint independence arises already
 for \(C_2,C_4\). Blocks of length \(2j\) in base two and length \(j\) in
 base four end at the same integer \(4^j-1\), and a comparison of exponential
 orders alone can leave the two contributions tied.
@@ -135,7 +139,7 @@ take \(j\equiv2^e\pmod {2^{e+1}}\). The initial one in the code records
 the length, so exactly the \(i\)-th mask is one. Each of these patterns
 occurs with bounded gaps. For general masks we shall need just the following
 condition, denoted by \(\mathrm{WR}\). At each base and for every finite
-selection of distinct labels, some \(L\) makes the rows
+selection of distinct mask labels, some \(L\) makes the rows
 \[
             (1,\sigma_1(j),\ldots,\sigma_h(j))
 \]
@@ -163,9 +167,10 @@ for every fixed \(d\ge1\). Thus every \(U\)-number in
 \(\ac{\Omega B_0\CC}\) already lies in \(\ac{B_0}\).
 \end{mainthm}
 
-The bound may depend on the degree. Under the stronger input of
-Section~\ref{sec:old} we obtain exact exponents for a different class of
-expressions, including \(w_d(\pi+C_b)=d\).
+The bound may depend on the degree. Under the full Subspace Theorem
+hypothesis of Section~\ref{sec:old}, we have \(w_d(x)=d\) for real
+\(x\in\Omega B'\setminus B'\), where \(B'=B\CC\). Taking
+\(\Omega=\PP\) gives \(w_d(\pi+C_b)=d\).
 
 \begin{mainthm}\label{thm:C}
 Let \(x\in\RR\cap(\ac{\Omega B_0\CC}\setminus\ac{B_0})\). In any
@@ -195,19 +200,30 @@ gives an estimate uniform in the number of unit shifts and a way of
 comparing formal series with numerical approximations. Joint multiplicative
 independence of the arguments in \cite[Theorem~3]{Ch} excludes
 \(1/2,1/4\). The linear complexity hypothesis there also differs from
-the normal expansions considered here. Here we keep all multiplicative relations among the
-shifts. The new step is to vary the block scales in a second variable
+the normal expansions considered here. We keep all multiplicative
+relations among the shifts. The new step is to vary the block scales in a second variable
 and detect the first possible pole in a putative relation.
 The shift at that pole can have exactly the same exponential weight as
 one from another base.
 
-The finite-prefix and edit estimates of \cite[Theorem~3 and Corollary~4]{TH} for
-curve periods motivate our use of a common subsequence. Our construction
-incorporates these digit estimates and the singular-argument method for
-Mahler values in \cite{Wa,Lo} in one comparison field. Long's theorem
+For real irrational numbers algebraic over \(\PP\), both digit bounds
+in Theorem~\ref{thm:C} are already known \cite[Corollary~4]{TH}.
+The common lengths in \cite[Theorem~3]{TH} motivate our use of a
+common sequence of scales. Here we can adjoin the comparison field
+\(B_0\) and the concatenations before taking the algebraic closure,
+provided the number in question is transcendental over \(B_0\).
+We include Mahler values in \(B\) by adapting the
+method of \cite{Wa,Lo} at singular arguments. Long's theorem
 \cite[Theorem~1]{Lo} separates a field of \(E\)-values and a field of
 Mahler values. Our use of the latter field is on the coefficient side
 of an independence assertion about concatenations.
+
+Theorem~\ref{thm:D} gives the moving lower bound behind
+Theorems~\ref{thm:A}--\ref{thm:C}. The normalization is imposed
+after combining the coefficients. If the bound failed, the argument
+of Section~\ref{sec:transfer} would use the estimate of
+Section~\ref{sec:bound} to produce a nontrivial formal relation. The poles in Section~\ref{sec:block}
+rule out such a relation even when two bases give equal rates.
 
 \section{Common scales and varying coefficients}\label{sec:scales}
 
@@ -218,7 +234,9 @@ absolute logarithmic heights \(h\). Thus for a nonzero vector \(z\),
 Let \(v_0\) correspond to the given inclusion, and put \(\delta=d_{v_0}\).
 
 We use the classical number-field Subspace Theorem in the normalization
-of \cite[Section~1.1]{ST}. For fields \(\Omega\) containing \(k\) write
+of \cite[Section~1.1]{ST}. For a formulation allowing algebraic
+coefficients, see Theorem~E of the preprint version of \cite{AB},
+which uses Euclidean norms at the infinite places. For fields \(\Omega\) containing \(k\) write
 \(\ST_0(\Omega)\) for the following assertion for every \(K\), every
 finite set \(S\) of places containing all infinite places, and \(m\ge2\).
 At \(v_0\) take the rows of any fixed invertible \(m\times m\) matrix
@@ -509,8 +527,9 @@ Define rational functions recursively by
  (Z-1)F_r(A,Z)=A^r+\sum_{i<r}\binom ri F_i(A,Z),\qquad
  G(A,Z)=\frac{A-1}{Z-1}-\frac{1}{(Z-1)^2}.
 \]
-Thus \(F_0=1/(Z-1)\). Let \(H_r\) be the finite sum of
-\((A+h)^r/Z^{h+1}\) for \(0\le h<l\), where \(Z\ne0,1\).
+Thus \(F_0=1/(Z-1)\). For the finite sums take \(A,Z\in\QQ\) with
+\(Z\ne0,1\). Let \(H_r\) be the sum of \((A+h)^r/Z^{h+1}\)
+over \(0\le h<l\).
 Shifting the summation index and expanding \((A+h+1)^r\) gives
 \[
  (Z-1)H_r=A^r-Z^{-l}(A+l)^r+\sum_{i<r}\binom ri H_i.
@@ -577,14 +596,19 @@ Use the series
 Each term is a finite fraction of the kind in Section~\ref{sec:bound}.
 Indeed \(Z_b\) has weight zero, and all the end denominators are
 homogeneous of weight zero. They are the reason that \(\mathcal A\)
-was defined using \(R_0\) as its coefficient ring. Allowing all of
-\(R\) there would include \(S_X\) itself.
+was defined using \(R_0\) as its coefficient ring. If we allowed
+the Hahn series in \(\mathcal A\) to have coefficients
+in \(R\), the enlarged ring would already contain \(S_X\).
 
 \subsection{Scaling the powers simultaneously}
 
-We want to test divisibility by \(b^{t+1}Z_b-1\) inside a ring
-containing all the units. The various \(Z_b\) need not be multiplicatively
-independent. A linear map with one intertwining property suffices.
+Fix a base \(b\). For each fixed nonzero element of the ring \(W\)
+defined below, we will show that \(b^{t+1}Z_b-1\) fails to divide it
+in the corresponding ring \(V_t\) for all sufficiently large \(t\).
+This will let us test the coefficients of a derivative for divisibility
+even after inverting the other block denominators. The various \(Z_c\)
+need not be multiplicatively independent. A linear map with one
+intertwining property suffices.
 
 \begin{lemma}\label{lem:scale}
 For each \(y\in L^\times\) there is a \(K\)-linear map
@@ -610,12 +634,12 @@ finiteness assertion by clearing powers of \(y\). We use no additivity
 of \(\phi\) on general pairs.
 \end{proof}
 
-Fix the base \(b\) to be tested. Put \(p_t=b^{t+1}Z_b-1\),
-\(Y_t=(b^{t+1}Z_b)^{-1}\), and \(T_t=\Phi_{Y_t}\).
+Put \(p_t=b^{t+1}Z_b-1\),
+\(Y_t=(b^{t+1}Z_b)^{-1}\), and \(\Psi_t=\Phi_{Y_t}\).
 At this point allow a denominator \(0\ne d\in R_0\) if there is
 \(c_d\in L^\times\) with
 \[
-                  T_t(dx)=c_dT_t(x)\qquad(x\in R_0).
+                  \Psi_t(dx)=c_d\Psi_t(x)\qquad(x\in R_0).
 \]
 Such denominators are closed under multiplication. Let \(V_t\subset R\)
 be the ring of fractions with these denominators. In particular
@@ -628,10 +652,10 @@ since the \(Y_t\) are distinct. For \(x\ne0\) we then have
                    x\in V_t,\qquad x\notin p_t V_t
                    \quad\text{for all sufficiently large }t.
 \]
-In fact \(T_t(dx)\ne0\) eventually by Lemma~\ref{lem:scale}. If
+In fact \(\Psi_t(dx)\ne0\) eventually by Lemma~\ref{lem:scale}. If
 \(x=p_t y\) with \(y\in V_t\), use an allowed denominator \(e\) for \(y\).
-Then \(T_t(edx)=c_eT_t(dx)\ne0\), whereas \(edx=p_t d(ey)\) is
-killed by \(T_t\). This argument uses only the displayed action of
+Then \(\Psi_t(edx)=c_e\Psi_t(dx)\ne0\), whereas \(edx=p_t d(ey)\) is
+killed by \(\Psi_t\). This argument uses only the displayed action of
 allowed denominators.
 
 
@@ -681,8 +705,9 @@ base-four contribution. A match requires \(s+e=2(t+1)\), \(e=0,1\).
 \end{tikzpicture}
 \caption{At \(n=2j4^j\), read down from the top point of weight
 \(\lambda=\lambda_{4,t}\). The open circle has equal weight. The solid
-and dashed segments lead to the first possible matches for the denominator
-\(4^{t+1}Z_4-1\) at the initial and terminal ends, respectively.}
+and dashed segments show where the denominator \(4^{t+1}Z_4-1\)
+first matches the initial and terminal denominators of the base-two
+blocks, respectively.}
 \label{fig:twofour}
 \end{figure}
 
@@ -949,7 +974,7 @@ All Taylor coefficients lie in a common number field. Indeed write
 \(l=\ord_0 D\). Comparing coefficients of degree \(m+l\) determines the
 \(m\)-th coefficient from earlier ones as soon as \((m+l)/q<m\).
 Only the polynomial coefficients and finitely many initial coefficients
-are needed. This also treats \(\alpha=0\).
+are needed. If \(\alpha=0\), the value itself lies in \(k\).
 
 For \(\alpha\ne0\), we explain the passage through singularities,
 following \cite[Lemma~3.1]{Wa} and \cite[Section~5]{Lo}.
@@ -957,44 +982,65 @@ Write \(V(z)=(f(z),\ldots,f(z^{q^s}))^\top\) and
 \(V(z)=M(z)V(z^q)\), where \(M\) has first row
 \((P_1/D,\ldots,P_s/D,0)\) and ones just below the diagonal, with
 all other entries zero. This includes \(s=0\).
-Take \(a\) so large that \(\gamma=\alpha^{q^a}\) lies in a disc about
-zero on which \(V\) is analytic and \(M\) has no poles off zero.
-On a punctured neighborhood of \(\alpha\), iterate \(a\) times with
-denominators cleared to obtain
+Choose \(a\) so large that \(\gamma=\alpha^{q^a}\) lies in a disc
+about zero on which \(V\) is analytic and \(D\) has no zeros off the
+origin. On a punctured neighborhood of \(\alpha\), iterate \(a\) times
+with denominators cleared to obtain
 \[
                  d(z)f(z)=C(z)V(z^{q^a})
 \]
-with polynomial \(d\ne0\) and polynomial row \(C\).
-This iteration is valid because the power maps send sufficiently small
-punctured neighborhoods into punctured neighborhoods of the next points.
-Both sides now extend analytically to \(\alpha\), even if intermediate
-iterates were poles. Comparing the coefficients at order \(\ord_\alpha d\)
-expresses \(f(\alpha)\) as a fixed algebraic row applied to a finite
-jet \(U(\gamma)\) of \(V\). By differentiating the system on the small
-punctured disc we obtain \(U(z)=M_*(z)U(z^q)\), with rational entries
-regular there. The chain rule uses only forward iteration.
+with polynomial \(d\ne0\) and polynomial row \(C\), both over \(k\).
+Power maps send sufficiently small punctured neighborhoods into
+punctured neighborhoods of the next points. Thus the iteration is valid
+even if intermediate iterates are poles. Both sides now extend
+analytically to \(\alpha\).
 
-Choose \(t\) with \(q^t\le n<q^{t+1}\) and set
-\(\gamma_i=\gamma^{q^i}\). Thus
+Put \(r=\ord_\alpha d\). For each component \(j\) it suffices to
+represent the jet values \(V_j^{(i)}(\gamma)\), \(0\le i\le r\).
+Indeed, the numbers represented on all integer scales form a subring
+of \(\Cplx\) containing \(k\), by Section~\ref{sec:scales}.
+Once the jet values belong to this subring, so does the derivative of
+order \(r\) of the right side at \(\alpha\), by the product and chain
+rules. On the left the derivative is \(d^{(r)}(\alpha)f(\alpha)\),
+so we can recover \(f(\alpha)\) in the subring by multiplying by
+\(1/d^{(r)}(\alpha)\in k\).
+
+Adjoin the first derivatives of the current components to the system
+and repeat for a total of \(r\) steps. The resulting column \(U\)
+contains the required derivatives, with \(U=V\) when \(r=0\).
+Differentiation gives \(U(z)=M_*(z)U(z^q)\) on the small punctured
+disc. Each step squares the common denominator, so the entries of
+\(M_*\) are rational over \(k\) and regular there. Only forward products are
+needed, so a singular companion matrix causes no difficulty.
+
+Choose \(t\) with \(q^t\le n<q^{t+1}\) and set \(\gamma_j=\gamma^{q^j}\).
+For each coordinate \(i\), with \(e_i\) the corresponding unit vector,
 \[
- f(\alpha)=y(n)U(\gamma_t),\qquad
- y(n)=cM_*(\gamma_0)\cdots M_*(\gamma_{t-1}).
+ U_i(\gamma)=y_i(n)U(\gamma_t),\qquad
+ y_i(n)=e_i^\top M_*(\gamma_0)\cdots M_*(\gamma_{t-1}).
 \]
-The entries of the row and the matrices and the arguments \(\gamma_i\)
-lie in one number field after a fixed enlargement. The affine height of the row, obtained
-by adjoining a coordinate one, is \(O(q^t)\). Indeed the local maximum
-inequalities bound the affine height of a matrix product by the sum
-of the heights plus the logarithm of the inner dimension. The fixed
-rational functions at \(\gamma_i\) have heights \(O(1+q^i)\). Sum the
-geometric progression. Thus \(|y_j(n)|\le e^{Cq^t}\) for a fixed \(C\).
-The Taylor coefficients of \(U\) at zero lie in the same number field.
-Truncating at degree \(J\) gives, after multiplication by the row, error
-\[
-             O_J\!\left(\exp((C+(J+1)\log|\gamma|)q^t)\right).
-\]
-Take \((J+1)(-\log|\gamma|)>C+q(p+1)\). The powers \(\gamma_t^j\),
-\(0\le j\le J\), are unit shifts of height \(O_p(n)\), and the row
-is independent of \(p\). This proves \(\MM\subseteq B\).
+Enlarge the common number field for \(f\) to contain \(\gamma\) and the
+coefficients of \(M_*\). This fixes a field containing all \(\gamma_j\),
+all entries of the matrices and rows, and all Taylor coefficients of
+\(U\) at zero.
+Fix also a finite set of places outside which \(\gamma\) is a unit.
+Multiplication by a matrix increases the affine height of a row
+by at most the affine height of the matrix plus the logarithm of the
+inner dimension, by the local maximum inequalities. The fixed rational
+functions at \(\gamma_j\) have heights \(O(1+q^j)\). Summing gives
+affine height \(O(q^t)\) for \(y_i(n)\), so its entries are exact
+variable targets of height \(O(n)\) in Section~\ref{sec:scales}.
+
+For any prescribed precision \(p\), approximate each component of
+\(U(\gamma_t)\) by its Taylor polynomial of degree \(J\) at zero.
+Choose \(J\) with \(|\gamma|^{J+1}\le e^{-q(p+1)}\).
+Since \(q^t>n/q\), the error \(O_J(|\gamma|^{(J+1)q^t})\) is
+at most \(e^{-pn}\) for large \(n\). The powers \(\gamma_t^j\), \(0\le j\le J\), are
+unit shifts of height \(O_p(n)\), with the single fixed sequence
+\(1\) in \eqref{eq:rep}. The product and sum rules of Section~\ref{sec:scales}
+absorb the growth of the row entries by using extra precision.
+Thus each \(U_i(\gamma)\) is represented. The subring argument gives
+a representation of \(f(\alpha)\), proving \(\MM\subseteq B\).
 
 \subsection{Logarithmically many changes}\label{sec:errors}
 
@@ -1138,7 +1184,8 @@ working for each member of the tuple on common lengths. This proves
 the independence assertions. By \eqref{eq:intersection} with \(B_0=k\),
 it remains to exclude algebraicity of \(\xi\) over \(k\).
 
-We recall the argument for this case of \cite[Theorem~1]{AB}.
+We give a direct proof of the instance of \cite[Theorem~1]{AB}
+used here.
 Write \(y\) for the fractional part and \(b\) for the radix.
 For each sufficiently large good length \(n\), two equal windows of
 length \(n\) start among positions \(0,\ldots,Cn\) (take \(C\) integral).
@@ -1392,9 +1439,10 @@ Theorem~\ref{thm:C} applies to them through the smaller field \(B_0\).
 \section{A sharp criterion for reversing blocks}\label{sec:criterion}
 
 For each base take any indexed collection of masks and include every
-moment. We keep the labels even if two masks agree. Recall the condition
-\(\mathrm{WR}\). For each finite selection of masks at one base there
-is an \(L\ge1\) such that, for all sufficiently large \(a\),
+moment. Distinct labels may carry identical masks. In the condition
+\(\mathrm{WR}\) we select only mask labels. For each finite selection
+of \(h\ge0\) distinct mask labels at one base there is an \(L\ge1\)
+such that, for all sufficiently large \(a\),
 \begin{equation}\label{eq:rank}
  \operatorname{span}_{\QQ}
  \{(1,\sigma_1(j),\ldots,\sigma_h(j)): a\le j<a+L\}
@@ -1506,7 +1554,7 @@ with their indicator for \(f\). Both numbers are normal in base \(b\).
 \section*{Formalization}
 
 The accompanying \href{https://github.com/ixixi/champernowne-independence}{Lean 4
-development} is identified by the manuscript version \texttt{c01}.
+development} is identified by the manuscript version \texttt{c02}.
 The file \texttt{checks/Claims.tsv} links the results, intermediate
 steps and examples to declarations. The entry point
 \texttt{checks/Verify.lean} imports \texttt{Champernowne} and reports
@@ -1520,18 +1568,22 @@ by specialization, including the coordinate replacements in
 Lemma~\ref{lem:units}. The curve-period consequences use the larger
 coefficient field explicitly. The analytic definition in
 Section~\ref{sec:mahler} is the input for the Mahler-value inclusion.
-The formalization also takes a convergent series near zero, a meromorphic
-continuation and a local equation to the punctured identities used there.
-The general existence of that continuation for formal series is the
-cited result of \cite{ABS}. Section~\ref{sec:old} imports the results
-of \cite{O} at the revision listed below.
+The proof represents each jet coordinate separately and recovers the
+value in the subring of represented numbers. Lean also derives the
+punctured identities from a convergent germ, a meromorphic continuation
+and a local equation. Convergence near zero and the existence of the
+continuation for formal Mahler series are cited from \cite{ABS}.
+Section~\ref{sec:old} imports results of \cite{O} at the revision below.
 
 \begin{thebibliography}{OAI}
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
 \bibitem[AB]{AB}
 B.~Adamczewski and Y.~Bugeaud,
 \href{https://annals.math.princeton.edu/2007/165-2/p04}{On the complexity
 of algebraic numbers I. Expansions in integer bases},
 \emph{Ann. of Math.} \textbf{165} (2007), 547--565.
+\href{https://arxiv.org/abs/math/0511674v1}{Preprint version,
+arXiv:math/0511674v1} (2005).
 
 \bibitem[AB2]{AB2}
 B.~Adamczewski and Y.~Bugeaud,
