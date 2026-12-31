@@ -53,14 +53,14 @@ We prove joint independence in all integer bases over the compositum of two
 fields, generated respectively by digit series of linear factor complexity at
 algebraic arguments and by finite one-variable Mahler values. We include
 all moments indexed by nonnegative integer powers and a continuum of
-normal numbers in each base. Suppose we list the integers of each
-digit length in either increasing or decreasing order, keeping the
-digits of each integer intact. In the presence of all the moments,
-a rank test on finite binary matrices characterizes a lower bound
-for polynomial evaluations with moving coefficients. The proof combines an
-estimate independent of the number of unit shifts with a second
-variable that separates poles at equal
-exponential rates. We also prove descent for Mahler's \(U\)-numbers and two
+normal numbers in each base. Masks list equal-length integers in
+ascending or descending order, keeping each intact. With all moments
+present, our lower bound for polynomial evaluations with moving coefficients
+holds exactly when each finite set of mask labels at each base admits
+a width for which every sufficiently late window has full column rank,
+including the column of ones.
+The proof combines an estimate independent of the number of unit shifts
+with a second variable that separates poles at equal exponential rates. We also prove descent for Mahler's \(U\)-numbers and two
 bounds for finite digit prefixes. A projective Subspace Theorem for curve
 periods allows us to adjoin that field of coefficients.
 \end{abstract}
@@ -187,8 +187,8 @@ Fix a real \(c\ge1\).
 \end{mainthm}
 
 Examples are \(C_2\) in base ten and \(\sqrt{\pi+C_{10}}\) in base two.
-These conclusions concern prefix complexity. They leave normality in
-another base open.
+These conclusions concern prefix complexity. In particular, they do
+not establish normality of \(C_2\) in base ten.
 
 \paragraph{Background and approach.}
 Mahler proved the transcendence of each individual \(C_b\)
@@ -295,7 +295,7 @@ labels of \(\vect C_*\), and finitely many \(\beta_l\in B_{\NN}\).
 Fix a number field \(K_0\), \(D>0\), and a finite set of monomials,
 for example all those of total degree at most a fixed \(d\ge0\).
 There is an \(A>0\) such that for all sufficiently large \(n\in\NN\)
-and all polynomials on this support of the form
+and all polynomials of the following form supported within this set
 \[
  P_{j,n}(X)=\sum_\mu b_{j\mu}(n)X^\mu,\qquad
  b_{j\mu}(n)=\sum_l a_{j\mu l,n}\beta_l,\qquad
@@ -772,9 +772,10 @@ for all large \(t\), with \(c_{i,t}=r!\) for moments and
 the multiplication, since the fixed \(d_i\) eventually belong to \(V_t\).
 
 If \(r\ne1\), this is a fixed nonzero element of \(W\), a contradiction.
-For \(r=1\) the left side is \(d_0-2\sum_i e_{i,t+1}d_i\), where
-\(d_0\) denotes the sum of all degree-one coefficients at this base
-and the latter sum uses just the orderings. The vector of these linear
+For \(r=1\), let \(d_{\mathrm{sum}}\) be the sum of the \(d_i\)
+over all degree-one variables at base \(b\). The left side is
+\(d_{\mathrm{sum}}-2\sum_i e_{i,t+1}d_i\), where the sum runs only
+over the orderings at this base. The vector of these linear
 coefficients is nonzero, even if the moment is absent. Every interval of
 the prescribed length in the limiting rows has full rank. Indeed finitely
 many bits are fixed simultaneously along \(\FF\), and \(k_b\to\infty\).
@@ -1554,7 +1555,7 @@ with their indicator for \(f\). Both numbers are normal in base \(b\).
 \section*{Formalization}
 
 The accompanying \href{https://github.com/ixixi/champernowne-independence}{Lean 4
-development} is identified by the manuscript version \texttt{c02}.
+development} is identified by the manuscript version \texttt{c03}.
 The file \texttt{checks/Claims.tsv} links the results, intermediate
 steps and examples to declarations. The entry point
 \texttt{checks/Verify.lean} imports \texttt{Champernowne} and reports

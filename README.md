@@ -1,12 +1,12 @@
 # Algebraic independence of Champernowne constants over fields of digit and Mahler values
 
-YURI ODAGIRI · Preprint c02 · 31 December 2026
+YURI ODAGIRI · Preprint c03 · 31 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean library](Champernowne.lean) · [Results and proofs](checks/Claims.tsv)
 
 Concatenate the positive integers in base $b$ after the radix point to obtain $C_b$. The family of all $C_b$ for integer $b\ge 2$ is algebraically independent over the compositum of the digit and Mahler fields defined in the paper. In particular, the result includes bases two and four. The proof keeps relations between the bases and uses the poles of rational functions to distinguish contributions that have the same exponential rate.
 
-The larger family in Theorem A includes the moments indexed by nonnegative integer powers and a continuum of normal numbers in each base. For each digit length we can list the integers in ascending or descending order, keeping the digits within each integer intact. In the presence of all the moments, Theorem E characterizes the choices of orderings for which the moving lower bound holds. Its rank test selects distinct mask labels at one base, even if some of the masks agree.
+The larger family in Theorem A includes the moments indexed by nonnegative integer powers and a continuum of normal numbers in each base. For each digit length we can list the integers in ascending or descending order, keeping the digits within each integer intact. In the presence of all the moments, Theorem E characterizes the choices of orderings for which the moving lower bound holds. At each base, for each finite selection of distinct mask labels, there must be a window length such that the selected columns and the column of ones are linearly independent on every sufficiently late window of that length. Distinct labels may carry identical masks.
 
 ## Where to start in Lean
 
@@ -43,7 +43,7 @@ lake build
 lake env lean -j2 checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) imports the library and issues `#check` and `#print axioms` for each of the 1,383 public declarations listed by `#print prefix Champernowne` in c02. Their transitive axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
+[Verify.lean](checks/Verify.lean) imports the library and issues `#check` and `#print axioms` for each of the 1,383 public declarations listed by `#print prefix Champernowne` in c03. Their transitive axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Typeset the paper
 
