@@ -10,6 +10,8 @@ The larger family in Theorem A includes the moments indexed by nonnegative integ
 
 ## Where to start in Lean
 
+The Lean 4 proof of [`theoremA_classical`](Champernowne/Main/Independence.lean) assumes no unproved external theorem. It uses the paper’s [analytic definition of Mahler values](#inputs-and-scope). The general form of Theorem A assumes `ST₀ Ω`, which [Lean proves](Champernowne/Core/Input.lean) for the algebraic numbers and the field of curve periods. The [audit](checks/Verify.lean) finds no transitive axiom dependencies beyond the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 Import `Champernowne`. All names in the table are in the `Champernowne` namespace.
 
 | Paper | Main declarations | Source |
@@ -27,7 +29,7 @@ Import `Champernowne`. All names in the table are in the `Champernowne` namespac
 ## Inputs and scope
 
 - The [digit field](Champernowne/Digits/Defs.lean) uses finite alphabets of algebraic numbers and algebraic arguments of absolute value strictly between zero and one. The digit words have linear factor complexity.
-- [IsMahlerValue](Champernowne/Values/Basic.lean) uses a scalar equation on punctured neighbourhoods in the open unit disc. The function is analytic at zero and at the algebraic evaluation point and has algebraic Taylor coefficients. Intermediate iterates may be poles. Lean proves the [passage from a meromorphic continuation and a local equation](Champernowne/Values/Continuation.lean) and the [inclusion in the comparison field](Champernowne/Values/Mahler.lean). On the regular part of the orbit, [each jet coordinate](Champernowne/Values/Taylor.lean) is represented separately. At the original point the proof [recovers the value](Champernowne/Values/Singular.lean) in the subring of represented numbers by differentiating after clearing denominators. The general existence of a convergent germ and a meromorphic continuation for an algebraic-coefficient formal Mahler series is a cited result of [Adamczewski, Bell and Smertnig, Section 3.1.2](https://doi.org/10.4171/JEMS/1244).
+- [IsMahlerValue](Champernowne/Values/Basic.lean) uses a scalar equation on punctured neighbourhoods in the open unit disc. The function is analytic at zero and at the algebraic evaluation point and has algebraic Taylor coefficients. Intermediate iterates may be poles. Lean proves the [passage from a meromorphic continuation and a local equation](Champernowne/Values/Continuation.lean) and the [inclusion in the comparison field](Champernowne/Values/Mahler.lean). On the regular part of the orbit, [each jet coordinate](Champernowne/Values/Taylor.lean) is represented separately. At the original point the proof [recovers the value](Champernowne/Values/Singular.lean) in the subring of represented numbers by differentiating after clearing denominators. For formal Mahler series with algebraic coefficients, the existence of a convergent germ and a meromorphic continuation lies outside the Lean formalization. The paper cites [Adamczewski, Bell and Smertnig, Section 3.1.2](https://doi.org/10.4171/JEMS/1244) for this result.
 - The [single-place hypothesis](Champernowne/Support/Input.lean) `ST₀ Ω` allows coefficients in the larger field at one specified infinite place. Over the algebraic numbers the mathematical argument uses the classical number-field Subspace Theorem. See [Adamczewski and Bugeaud, preprint, Theorem E](https://arxiv.org/pdf/math/0511674v1#page=8) for a formulation allowing algebraic coefficients. The Lean proof obtains the classical inputs by specializing the available projective theorem for curve periods. The same dependency supplies the curve-period applications.
 - The two prefix bounds were known for real irrationals algebraic over the curve-period field by [twinheterodox, Corollary 4](https://hexagonmath.org/2612.06146v1). Theorem C allows real numbers algebraic over $\Omega B_0\mathcal C$ and transcendental over $B_0$.
 - The exact exponent result in Section 8 uses the full `OrbitProof.ST Ω`. It applies to real elements of $\Omega B'$ outside $B'$, where $B'=B\mathcal C$. In particular, $w_d(\pi+C_b)=d$ for every positive integer $d$. For $C_b$ itself Theorem B gives finiteness in each fixed degree.
@@ -43,7 +45,7 @@ lake build
 lake env lean -j2 checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) imports the library and issues `#check` and `#print axioms` for each of the 1,383 public declarations listed by `#print prefix Champernowne` in c04. Their transitive axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
+[Verify.lean](checks/Verify.lean) imports the library and issues `#check` and `#print axioms` for each of the 1,383 public declarations listed by `#print prefix Champernowne` in c04.
 
 ## Typeset the paper
 
