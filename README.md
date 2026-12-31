@@ -1,6 +1,6 @@
 # Algebraic independence of Champernowne constants over fields of digit and Mahler values
 
-YURI ODAGIRI · Preprint c03 · 31 December 2026
+YURI ODAGIRI · Preprint c04 · 31 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Lean library](Champernowne.lean) · [Results and proofs](checks/Claims.tsv)
 
@@ -34,7 +34,7 @@ Import `Champernowne`. All names in the table are in the `Champernowne` namespac
 
 ## Reproduce the checks
 
-The [toolchain](lean-toolchain) is Lean 4.35.0. The [Lake configuration](lakefile.toml) pins [OrbitProof](https://github.com/ixixi/relative-subspace-approximation/tree/a3d8ac123c83fcae49d7524f7ec7c246ab777c5d). The [manifest](lake-manifest.json) records all resolved revisions, including [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679).
+The [toolchain](lean-toolchain) is Lean 4.35.0. The paper cites [O, Hexagon 2612.12916v1](https://hexagonmath.org/abs/2612.12916v1). The [Lake configuration](lakefile.toml) pins the earlier [OrbitProof revision `a3d8ac123c83`](https://github.com/ixixi/relative-subspace-approximation/tree/a3d8ac123c83fcae49d7524f7ec7c246ab777c5d). The [manifest](lake-manifest.json) records all resolved revisions, including [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679).
 
 With Lean and Lake available, run these commands in the repository root.
 
@@ -43,7 +43,7 @@ lake build
 lake env lean -j2 checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) imports the library and issues `#check` and `#print axioms` for each of the 1,383 public declarations listed by `#print prefix Champernowne` in c03. Their transitive axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
+[Verify.lean](checks/Verify.lean) imports the library and issues `#check` and `#print axioms` for each of the 1,383 public declarations listed by `#print prefix Champernowne` in c04. Their transitive axioms are subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Typeset the paper
 

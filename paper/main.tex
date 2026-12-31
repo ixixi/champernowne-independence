@@ -144,9 +144,9 @@ selection of distinct mask labels, some \(L\) makes the rows
             (1,\sigma_1(j),\ldots,\sigma_h(j))
 \]
 span \(\QQ^{h+1}\) on every sufficiently late interval of \(L\) consecutive
-lengths. The value of \(L\) may depend on the selection. Theorem~\ref{thm:E}
-shows that this test is sharp, even if the only arithmetic information
-available concerns rational linear combinations.
+lengths. The value of \(L\) may depend on the selection. Theorem~\ref{thm:E} shows that \(\mathrm{WR}\) is equivalent to the
+bound in Theorem~\ref{thm:D}. We do not claim that algebraic independence
+alone implies \(\mathrm{WR}\).
 
 We give two further consequences. In both, \(\Omega\) satisfies
 \(\ST_0(\Omega)\), and \(k\subseteq B_0\subseteq B\), where the comparison
@@ -611,8 +611,8 @@ need not be multiplicatively independent. A linear map with one
 intertwining property suffices.
 
 \begin{lemma}\label{lem:scale}
-For each \(y\in L^\times\) there is a \(K\)-linear map
-\(\Phi_y:R_0\to L\) with \(\Phi_1(x)=x\) and
+There is a family of \(K\)-linear maps \(\Phi_y:R_0\to L\), indexed by
+\(y\in L^\times\), such that \(\Phi_1(x)=x\) and
 \(\Phi_y(Z_c x)=y Z_c\Phi_y(x)\) for every base \(c\).
 For each fixed \(x\), the values \(\Phi_y(x)\) are given by a Laurent
 polynomial in \(y\).
@@ -1555,7 +1555,7 @@ with their indicator for \(f\). Both numbers are normal in base \(b\).
 \section*{Formalization}
 
 The accompanying \href{https://github.com/ixixi/champernowne-independence}{Lean 4
-development} is identified by the manuscript version \texttt{c03}.
+development} is identified by the manuscript version \texttt{c04}.
 The file \texttt{checks/Claims.tsv} links the results, intermediate
 steps and examples to declarations. The entry point
 \texttt{checks/Verify.lean} imports \texttt{Champernowne} and reports
@@ -1574,7 +1574,7 @@ value in the subring of represented numbers. Lean also derives the
 punctured identities from a convergent germ, a meromorphic continuation
 and a local equation. Convergence near zero and the existence of the
 continuation for formal Mahler series are cited from \cite{ABS}.
-Section~\ref{sec:old} imports results of \cite{O} at the revision below.
+For \cite{O} in Section~\ref{sec:old}, Lean uses \href{https://github.com/ixixi/relative-subspace-approximation/tree/a3d8ac123c83fcae49d7524f7ec7c246ab777c5d}{OrbitProof at \texttt{a3d8ac123c83}}.
 
 \begin{thebibliography}{OAI}
 \setlength{\itemsep}{3pt plus 1pt minus 1pt}
@@ -1623,9 +1623,9 @@ Dezimalbruchentwicklung gewisser Irrationalzahlen}, \emph{Mathematica B
 volume (2019), 459--474.
 
 \bibitem[O]{O}
-Y.~Odagiri, \href{https://github.com/ixixi/relative-subspace-approximation/tree/a3d8ac123c83fcae49d7524f7ec7c246ab777c5d}{A relative subspace theorem and sharp multiplicative approximation with
-sparse perturbations}, preprint and Lean sources, revision
-\texttt{a3d8ac123c83}.
+Y.~Odagiri, \href{https://hexagonmath.org/abs/2612.12916v1}{A relative
+subspace theorem and sharp multiplicative approximation with sparse
+perturbations}, preprint, Hexagon 2612.12916v1 (2026).
 
 \bibitem[OAI]{OAI}
 OpenAI, \href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/CurvePeriods/PolynomialApproximation.lean}{Curve-period projective Subspace Theorem},
