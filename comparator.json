@@ -1,0 +1,14 @@
+{
+  "challenge_module": "PalomarCH.Challenge",
+  "solution_module": "PalomarCH.Solution",
+  "theorem_names": [
+    "PalomarCH.classical_independence",
+    "PalomarCH.with_pi",
+    "PalomarCH.pi_two_four_ten",
+    "PalomarCH.factorial_example",
+    "PalomarCH.thue_morse_example",
+    "PalomarCH.normal_orderings",
+    "PalomarCH.order_criterion"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

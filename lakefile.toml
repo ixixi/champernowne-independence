@@ -9,3 +9,7 @@ rev = "a3d8ac123c83fcae49d7524f7ec7c246ab777c5d"
 
 [[lean_lib]]
 name = "Champernowne"
+
+[[lean_lib]]
+name = "PalomarCH"
+globs = ["PalomarCH.+"]
